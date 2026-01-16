@@ -4,19 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nl2cmd-cli"
-version = "0.1.2"
+version = "0.2.0"
 description = "Natural Language to Terminal Command Translator"
 requires-python = ">=3.9"
+
 authors = [
     { name = "Nagashree N S" },
     { name = "Riya Kumari" }
 ]
+
+# 🔹 Lightweight default installation (rule-based NLP only)
 dependencies = [
+    "sentencepiece",
+    "numpy"
+]
+
+# 🔹 Optional ML dependencies (installed only when needed)
+[project.optional-dependencies]
+ml = [
     "torch",
     "transformers",
-    "datasets",
-    "sentencepiece",
-    "accelerate"
+    "sentence-transformers>=2.2.0",
+    "scikit-learn"
 ]
 
 [project.scripts]

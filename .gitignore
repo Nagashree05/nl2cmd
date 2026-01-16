@@ -1,6 +1,9 @@
 # Python cache
 __pycache__/
 *.pyc
+.cache/
+.cache/huggingface/
+.cache/torch/
 
 # Virtual environment
 venv/

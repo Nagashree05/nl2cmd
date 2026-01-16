@@ -5,7 +5,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 class IntentClassifier:
-    def __init__(self, dataset_path="data/intent_dataset.json"):
+    def __init__(self, dataset_path="training/data/intent_dataset.json"):
         # Load pretrained sentence transformer
         self.model = SentenceTransformer("all-MiniLM-L6-v2")
 
