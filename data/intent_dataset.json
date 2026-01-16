@@ -1,0 +1,84 @@
+[
+  { "input": "list files", "intent": "LIST_FILES" },
+  { "input": "show all files", "intent": "LIST_FILES" },
+  { "input": "what files are here", "intent": "LIST_FILES" },
+
+  { "input": "list files with details", "intent": "LIST_FILES_LONG" },
+  { "input": "show file sizes and permissions", "intent": "LIST_FILES_LONG" },
+
+  { "input": "show hidden files", "intent": "SHOW_HIDDEN" },
+  { "input": "are there any hidden files", "intent": "SHOW_HIDDEN" },
+
+  { "input": "where am i", "intent": "PRINT_CWD" },
+  { "input": "show current directory", "intent": "PRINT_CWD" },
+
+  { "input": "go to src", "intent": "CHANGE_DIR" },
+  { "input": "navigate to backup folder", "intent": "CHANGE_DIR" },
+
+  { "input": "create folder logs", "intent": "MAKE_DIR" },
+  { "input": "make a new directory data", "intent": "MAKE_DIR" },
+
+  { "input": "create file report.txt", "intent": "CREATE_FILE" },
+  { "input": "make new file inside docs", "intent": "CREATE_FILE" },
+
+  { "input": "delete test.txt", "intent": "DELETE_FILE" },
+  { "input": "remove old.log", "intent": "DELETE_FILE" },
+
+  { "input": "delete folder temp", "intent": "DELETE_DIR" },
+  { "input": "remove directory output", "intent": "DELETE_DIR" },
+
+  { "input": "delete entire folder build", "intent": "DELETE_DIR_RECURSIVE" },
+  { "input": "remove recursive directory dist", "intent": "DELETE_DIR_RECURSIVE" },
+
+  { "input": "copy report.pdf to backup", "intent": "COPY_FILE" },
+  { "input": "duplicate demo.txt", "intent": "COPY_FILE" },
+
+  { "input": "move data.csv to output", "intent": "MOVE_FILE" },
+  { "input": "relocate image.png", "intent": "MOVE_FILE" },
+
+  { "input": "rename test.txt to example.txt", "intent": "RENAME_FILE" },
+  { "input": "change name of demo.txt", "intent": "RENAME_FILE" },
+
+  { "input": "find files larger than 50MB", "intent": "FIND_LARGE" },
+  { "input": "show big files over 1GB", "intent": "FIND_LARGE" },
+
+  { "input": "find files named *.txt", "intent": "FIND_BY_NAME" },
+  { "input": "search files matching *.log", "intent": "FIND_BY_NAME" },
+
+  { "input": "show details of requirements.txt", "intent": "FILE_INFO" },
+  { "input": "get file info for demo.txt", "intent": "FILE_INFO" },
+
+  { "input": "preview file README.md", "intent": "READ_FILE" },
+  { "input": "show first 5 lines of requirements.txt", "intent": "READ_FILE" },
+
+  { "input": "show directory tree", "intent": "TREE" },
+  { "input": "display folder structure", "intent": "TREE" },
+
+  { "input": "show files modified in last 2 days", "intent": "FIND_RECENT" },
+  { "input": "what changed recently", "intent": "FIND_RECENT" },
+
+  { "input": "find 'error' in files", "intent": "SEARCH_TEXT" },
+  { "input": "search for huggingface inside files", "intent": "SEARCH_TEXT" },
+
+  { "input": "zip logs folder", "intent": "ZIP" },
+  { "input": "compress backup", "intent": "ZIP" },
+
+  { "input": "extract archive.zip", "intent": "UNZIP" },
+  { "input": "unzip backup.zip", "intent": "UNZIP" },
+
+  { "input": "check disk usage", "intent": "DISK_USAGE" },
+  { "input": "how much disk space is left", "intent": "DISK_USAGE" },
+
+  { "input": "count number of files", "intent": "COUNT_FILES" },
+  { "input": "how many files are there", "intent": "COUNT_FILES" },
+
+  { "input": "show current date", "intent": "SHOW_DATE" },
+  { "input": "what is today's date", "intent": "SHOW_DATE" },
+
+  { "input": "clean up old stuff", "intent": "CLEANUP" },
+  { "input": "get rid of unnecessary files", "intent": "CLEANUP" },
+  { "input": "organize this folder", "intent": "CLEANUP" },
+
+  { "input": "do something", "intent": "UNKNOWN" },
+  { "input": "random command", "intent": "UNKNOWN" }
+]

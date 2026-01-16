@@ -1,6 +1,6 @@
 list all files
 show hidden files
-where am i
+show current directory / where am I
 
 # Files
 

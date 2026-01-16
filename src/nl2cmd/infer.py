@@ -1,16 +1,16 @@
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from nl2cmd.intent_classifier import IntentClassifier
 
-MODEL_ID = "nagashreens05/nl2cmd-flan-t5"
+# Load once
+_classifier = IntentClassifier()
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_ID)
 
-def ml_translate(text):
-    prompt = "Translate English to canonical command: " + text
-    inputs = tokenizer(prompt, return_tensors="pt")
-    outputs = model.generate(**inputs, max_length=64)
-    result = tokenizer.decode(outputs[0], skip_special_tokens=True)
+def ml_translate(text: str):
+    intent, score = _classifier.predict_intent(text)
 
-    if not result.isupper():
-        return None
-    return result
+    # Confidence threshold (important)
+    if score < 0.55:
+        print(f"[ML] Low confidence ({score:.2f}), intent UNKNOWN")
+        return "INTENT=UNKNOWN"
+
+    print(f"[ML] Predicted intent: {intent} (confidence={score:.2f})")
+    return f"INTENT={intent}"

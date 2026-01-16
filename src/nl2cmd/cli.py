@@ -21,6 +21,126 @@ def parse_canonical(canonical: str):
 
     return cmd, args
 
+def resolve_intent(intent: str, text: str):
+    """
+    Maps ML-predicted intent to safe canonical commands.
+    ML decides WHAT the user wants.
+    Deterministic logic decides HOW it is executed.
+    """
+
+    # -----------------------------
+    # FILE LISTING
+    # -----------------------------
+    if intent == "LIST_FILES":
+        return "LIST_FILES"
+
+    if intent == "LIST_FILES_LONG":
+        return "LIST_FILES_LONG"
+
+    if intent == "SHOW_HIDDEN":
+        return "SHOW_HIDDEN"
+
+    # -----------------------------
+    # DIRECTORY INFORMATION
+    # -----------------------------
+    if intent == "PRINT_CWD":
+        return "PRINT_CWD"
+
+    if intent == "TREE":
+        return "TREE"
+
+    if intent == "COUNT_FILES":
+        return "COUNT_FILES"
+
+    # -----------------------------
+    # FILE / DIRECTORY CREATION
+    # -----------------------------
+    if intent == "MAKE_DIR":
+        # ML should not guess folder names
+        return None
+
+    if intent == "CREATE_FILE":
+        # ML should not guess file names
+        return None
+
+    # -----------------------------
+    # FILE / DIRECTORY DELETION
+    # -----------------------------
+    if intent == "DELETE_FILE":
+        # Dangerous without explicit path
+        return None
+
+    if intent == "DELETE_DIR":
+        return None
+
+    if intent == "DELETE_DIR_RECURSIVE":
+        return None
+
+    # -----------------------------
+    # FILE MANIPULATION
+    # -----------------------------
+    if intent == "COPY_FILE":
+        return None
+
+    if intent == "MOVE_FILE":
+        return None
+
+    if intent == "RENAME_FILE":
+        return None
+
+    # -----------------------------
+    # SEARCH / INSPECTION
+    # -----------------------------
+    if intent == "FILE_INFO":
+        return None
+
+    if intent == "READ_FILE":
+        return None
+
+    if intent == "FIND_BY_NAME":
+        return None
+
+    if intent == "SEARCH_TEXT":
+        # Text argument unknown → safe placeholder
+        return "SEARCH_TEXT text=UNKNOWN"
+
+    if intent == "FIND_LARGE":
+        # Size must be explicit
+        return None
+
+    if intent == "FIND_RECENT":
+        # Safe default: last 7 days
+        return "FIND_RECENT days=7"
+
+    # -----------------------------
+    # ARCHIVING
+    # -----------------------------
+    if intent == "ZIP":
+        return None
+
+    if intent == "UNZIP":
+        return None
+
+    # -----------------------------
+    # SYSTEM INFO
+    # -----------------------------
+    if intent == "DISK_USAGE":
+        return "DISK_USAGE"
+
+    if intent == "SHOW_DATE":
+        return "SHOW_DATE"
+
+    # -----------------------------
+    # ML-ONLY HIGH-LEVEL INTENTS
+    # -----------------------------
+    if intent == "CLEANUP":
+        # Conservative cleanup
+        return "CLEAR_DIR path=."
+
+    # -----------------------------
+    # FALLBACK
+    # -----------------------------
+    return None
 
 def execute(cmd, args):
     # -----------------------------
@@ -179,13 +299,20 @@ def execute(cmd, args):
 def main():
     text = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else input("ask> ")
 
+    # 1. Try rule-based parsing first
     canonical = rule_match(text)
     source = "rule-based"
 
+    # 2. Fall back to ML if rules fail
     if canonical is None:
-        canonical = ml_translate(text)
+        ml_out = ml_translate(text)
         source = "ml"
 
+        if ml_out and ml_out.startswith("INTENT="):
+            intent = ml_out.split("=", 1)[1]
+            canonical = resolve_intent(intent, text)
+
+    # 3. If still nothing, give up safely
     if canonical is None:
         print("❌ Could not understand request")
         return
@@ -193,13 +320,16 @@ def main():
     print(f"Source: {source}")
     print(f"Canonical: {canonical}")
 
+    # 4. Safety check
     if not safe(canonical):
         print("❌ Blocked for safety")
         return
 
+    # 5. Confirmation
     if input("Execute? [y/N]: ").lower() != "y":
         return
 
+    # 6. Execute
     cmd, args = parse_canonical(canonical)
     execute(cmd, args)
 
