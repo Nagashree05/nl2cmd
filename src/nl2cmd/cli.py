@@ -142,6 +142,74 @@ def resolve_intent(intent: str, text: str):
     # -----------------------------
     return None
 
+def canonical_to_shell(cmd: str, args: dict):
+    """
+    Converts canonical command to a human-readable shell command.
+    This is for DISPLAY ONLY.
+    """
+    if cmd == "PRINT_CWD":
+        return "pwd"
+
+    if cmd == "LIST_FILES":
+        return "ls"
+
+    if cmd == "LIST_FILES_LONG":
+        return "ls -l"
+
+    if cmd == "SHOW_HIDDEN":
+        return "ls -a"
+
+    if cmd == "CHANGE_DIR":
+        return f"cd {args.get('path', '')}"
+
+    if cmd == "MAKE_DIR":
+        return f"mkdir {args.get('name', '')}"
+
+    if cmd == "CREATE_FILE":
+        return f"touch {args.get('dir', '.')}/{args.get('name', '')}"
+
+    if cmd == "DELETE_FILE":
+        return f"rm {args.get('name', '')}"
+
+    if cmd == "DELETE_DIR":
+        return f"rmdir {args.get('path', '')}"
+
+    if cmd == "DELETE_DIR_RECURSIVE":
+        return f"rm -r {args.get('path', '')}"
+
+    if cmd == "COPY_FILE":
+        return f"cp {args.get('src', '')} {args.get('dst', '')}"
+
+    if cmd == "MOVE_FILE":
+        return f"mv {args.get('src', '')} {args.get('dst', '')}"
+
+    if cmd == "RENAME_FILE":
+        return f"mv {args.get('src', '')} {args.get('dst', '')}"
+
+    if cmd == "FILE_INFO":
+        return f"stat {args.get('path', '')}"
+
+    if cmd == "READ_FILE":
+        return f"head -n {args.get('lines', '')} {args.get('path', '')}"
+
+    if cmd == "TREE":
+        return "tree"
+
+    if cmd == "FIND_RECENT":
+        return f"find . -mtime -{args.get('days', '')}"
+
+    if cmd == "DISK_USAGE":
+        return "df -h"
+
+    if cmd == "COUNT_FILES":
+        return "ls | wc -l"
+
+    if cmd == "SHOW_DATE":
+        return "date"
+
+    return "N/A"
+
+
 def execute(cmd, args):
     # -----------------------------
     # FILE LISTING
@@ -317,8 +385,12 @@ def main():
         print("❌ Could not understand request")
         return
 
+    cmd, args = parse_canonical(canonical)
+    shell_cmd = canonical_to_shell(cmd, args)
+
     print(f"Source: {source}")
-    print(f"Canonical: {canonical}")
+    print(f"Suggested shell command: {shell_cmd}")
+
 
     # 4. Safety check
     if not safe(canonical):
