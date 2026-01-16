@@ -1,0 +1,27 @@
+list all files
+show hidden files
+where am i
+
+# Files
+
+create new file <filename>
+create new file <filename> in <foldername>
+rename <old_filename> to <new_filename>
+move file <filename> to <folder>
+copy file <filename> to <foldername>
+find files larger than 100MB
+remove/delete <filename>
+
+# Folder
+
+create folder <foldername>
+delete folder <foldername> 
+delete entire folder <foldername>
+
+#Search/Info
+
+show details requirements.txt
+show first 5 lines <filename>
+zip/unzip <foldername>
+
+
